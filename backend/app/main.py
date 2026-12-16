@@ -20,12 +20,14 @@ from app.schemas.user import UserLogin, TokenResponse
 from app.core.security import verify_password, create_access_token
 from app.core.dependencies import get_current_user
 from app.schemas.user import UserResponse
+from app.routers.organization import router as organization_router
 
 app = FastAPI(
     title="SENTINEL AI",
     description="Digital Threat Intelligence and Autonomous Cyber Defense Platform",
     version="0.2.0",
 )
+app.include_router(organization_router)
 @app.on_event("startup")
 def create_database_tables():
     Base.metadata.create_all(bind=engine)
